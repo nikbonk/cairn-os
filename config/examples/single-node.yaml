@@ -1,0 +1,10 @@
+# Illustrative starting point only; not yet a validated Cairn schema.
+apiVersion: cairn.io/v1alpha1
+kind: MachineConfig
+metadata:
+  name: node-01
+spec:
+  role: controller
+  kubernetes:
+    distribution: k0s
+    enabled: true

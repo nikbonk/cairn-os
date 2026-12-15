@@ -1,0 +1,62 @@
+# Go build/test output
+/bin/
+/dist/
+/build/
+/out/
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Go workspace / vendored dependencies (uncomment vendor/ if you choose not to commit it)
+# /vendor/
+
+# Local environment and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.local.yaml
+*.local.yml
+*.local.json
+
+# Credentials and private key material
+/secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+
+# Local VM state and generated disk/install artifacts
+/.qemu/
+/.vagrant/
+*.qcow2
+*.raw
+*.img
+*.iso
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+
+# Generated OS/image-builder output
+/os/build/
+/os/output/
+/image-cache/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Editor / IDE files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local-only agent context and configuration
+.local/
