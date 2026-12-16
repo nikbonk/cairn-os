@@ -1,0 +1,12 @@
+[Unit]
+Description=Test bootc
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/cairn-os/setupTest.sh
+RemainAfterExit=true
+ExecStop=/usr/lib/cairn-os/tearDownTest.sh
+StandardOutput=journal+console
+
+[Install]
+WantedBy=multi-user.target

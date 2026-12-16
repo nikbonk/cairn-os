@@ -1,0 +1,7 @@
+FROM quay.io/fedora/fedora-bootc:45
+
+COPY --chmod=0775 ./systemd/cairn-os /usr/lib/cairn-os
+COPY ./systemd/oneshot.service /usr/lib/systemd/system/
+
+RUN systemctl enable oneshot.service
+RUN echo "HI :)" > /etc/issue
