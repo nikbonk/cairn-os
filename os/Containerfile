@@ -1,7 +1,7 @@
 FROM quay.io/fedora/fedora-bootc:45
 
-COPY --chmod=0775 ./systemd/cairn-os /usr/lib/cairn-os
-COPY ./systemd/oneshot.service /usr/lib/systemd/system/
-
-RUN systemctl enable oneshot.service
-RUN echo "HI :)" > /etc/issue
+RUN dnf install -y ignition ignition-edge && dnf clean all
+RUN echo 'add_dracutmodules+=" ignition ignition-edge "' > /usr/lib/dracut/dracut.conf.d/50-cairn-ignition.conf
+RUN echo -e '[root]\ntransient = true' >> /usr/lib/ostree/prepare-root.conf
+RUN set -xe; kver=$(ls /usr/lib/modules); \
+  env DRACUT_NO_XATTR=1 dracut -vf "/usr/lib/modules/${kver}/initramfs.img" "$kver"

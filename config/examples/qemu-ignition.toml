@@ -1,0 +1,3 @@
+# Test blueprint for booting the QEMU disk with Ignition enabled.
+[customizations.kernel]
+append = "ignition.platform.id=qemu ignition.firstboot=1"

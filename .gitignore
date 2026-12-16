@@ -19,6 +19,9 @@ coverage.html
 *.local.yml
 *.local.json
 
+# Generated Ignition configs (may contain credentials)
+*.ign
+
 # Credentials and private key material
 /secrets/
 *.key
