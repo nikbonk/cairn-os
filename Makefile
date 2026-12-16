@@ -25,6 +25,7 @@ disk-build: container-build
 		--bootc-default-fs ext4 \
 		qcow2
 	sudo chown -R "$$(id -u):$$(id -g)" $(OUTPUT_DIR)
+	sudo podman rmi $(CONTAINER_IMAGE)
 
 vm-run: $(QCOW2)
 	qemu-system-x86_64 \
@@ -38,3 +39,4 @@ vm-run: $(QCOW2)
 
 clean:
 	rm -rf $(OUTPUT_DIR)
+	sudo podman rmi $(CONTAINER_IMAGE) || true
