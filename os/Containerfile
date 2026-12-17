@@ -1,7 +1,8 @@
 FROM quay.io/fedora/fedora-bootc:45
 
-RUN dnf install -y ignition ignition-edge && dnf clean all
-RUN echo 'add_dracutmodules+=" ignition ignition-edge "' > /usr/lib/dracut/dracut.conf.d/50-cairn-ignition.conf
-RUN echo -e '[root]\ntransient = true' >> /usr/lib/ostree/prepare-root.conf
-RUN set -xe; kver=$(ls /usr/lib/modules); \
-  env DRACUT_NO_XATTR=1 dracut -vf "/usr/lib/modules/${kver}/initramfs.img" "$kver"
+COPY --chmod=0644 config/chrony.conf /etc/chrony.conf
+COPY --chmod=0644 config/hostname /etc/hostname
+
+RUN systemctl mask sshd.service && systemctl mask sshd.socket && systemctl mask avahi-daemon.service
+
+RUN bootc container lint
