@@ -2,8 +2,9 @@ CONTAINER_IMAGE ?= localhost/cairn-os:test
 BUILDER_IMAGE ?= ghcr.io/osbuild/image-builder-cli:latest
 OUTPUT_DIR := os/output
 QCOW2 ?= $(OUTPUT_DIR)/bootc-fedora-45-qcow2-x86_64.qcow2
+PROTOC_FILE ?=
 
-.PHONY: container-build disk-build vm-run clean
+.PHONY: container-build disk-build vm-run clean proto-gen
 
 container-build:
 	podman build -f os/Containerfile -t $(CONTAINER_IMAGE) os
@@ -40,3 +41,13 @@ vm-run: $(QCOW2)
 clean:
 	rm -rf $(OUTPUT_DIR)
 	sudo podman rmi $(CONTAINER_IMAGE) || true
+
+proto-gen:
+	mkdir -p gen/go
+	protoc \
+		-I api/proto \
+		--go_out="gen/go" \
+		--go_opt="paths=source_relative" \
+		--go-grpc_out="gen/go" \
+		--go-grpc_opt="paths=source_relative" \
+		$(PROTOC_FILE)

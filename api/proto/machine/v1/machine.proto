@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package machine.v1;
+
+option go_package = "github.com/nikbonk/cairn-os/gen/go/machine/v1;machinev1";
+
+service MachineService {
+  rpc GetResources(GetResourcesRequest) returns (GetResourcesResponse) {}
+}
+
+message GetResourcesRequest {}
+
+message GetResourcesResponse {
+  uint64 cpu_count = 1;
+  uint64 memory_bytes = 2;
+  uint64 storage_bytes = 3;
+  uint64 memory_bytes_free = 4;
+  uint64 storage_bytes_free = 5;
+}
