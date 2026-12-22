@@ -1,0 +1,41 @@
+# Keep the build context to what the container build needs:
+# go.mod, go.sum, api/, gen/, cmd/, internal/, os/
+
+# Version control and local agent context
+.git
+.gitignore
+.local
+
+# Local environment / secrets
+.env
+.env.*
+secrets/
+*.key
+*.pem
+
+# Generated image/VM artifacts
+os/output/
+os/build/
+*.qcow2
+*.raw
+*.img
+*.iso
+*.vdi
+*.vmdk
+
+# Not needed in the image build
+tests/
+docs/
+assets/
+README.md
+Makefile
+.containerignore
+
+# Editor/temp files
+.idea/
+.vscode/
+*.swp
+*~
+*.tmp
+*.log
+.DS_Store

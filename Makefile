@@ -7,7 +7,7 @@ PROTOC_FILE ?=
 .PHONY: container-build disk-build vm-run clean proto-gen
 
 container-build:
-	podman build -f os/Containerfile -t $(CONTAINER_IMAGE) os
+	podman build -f os/Containerfile -t $(CONTAINER_IMAGE) .
 
 disk-build: container-build
 	podman save $(CONTAINER_IMAGE) | sudo podman load
@@ -36,6 +36,7 @@ vm-run: $(QCOW2)
 		-m 4096 \
 		-bios /usr/share/OVMF/OVMF_CODE.fd \
 		-snapshot \
+		-nic user,model=virtio-net-pci,hostfwd=tcp:127.0.0.1:50051-:50051 \
 		$(QCOW2)
 
 clean:

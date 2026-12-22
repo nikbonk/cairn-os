@@ -1,8 +1,21 @@
+FROM golang:1.27.5-alpine AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY api/ ./api/
+COPY gen/ ./gen/
+COPY internal/ ./internal/
+COPY cmd/ ./cmd/
+RUN CGO_ENABLED=0 go build -o /out/cairnd ./cmd/cairnd
+
 FROM quay.io/fedora/fedora-bootc:45
 
-COPY --chmod=0644 config/chrony.conf /etc/chrony.conf
-COPY --chmod=0644 config/hostname /etc/hostname
-
+COPY --chmod=0644 os/config/chrony.conf /etc/chrony.conf
+COPY --chmod=0644 os/config/hostname /etc/hostname
 RUN systemctl mask sshd.service && systemctl mask sshd.socket && systemctl mask avahi-daemon.service
+
+COPY --from=builder /out/cairnd /usr/bin/cairnd
+COPY --chmod=0644 os/systemd/cairnd.service /usr/lib/systemd/system/cairnd.service
+RUN systemctl enable cairnd.service
 
 RUN bootc container lint
