@@ -14,10 +14,11 @@ import (
 
 type Server struct {
 	machinev1.UnimplementedMachineServiceServer
+	collector machine.Collector
 }
 
 func (s *Server) GetResources(ctx context.Context, req *machinev1.GetResourcesRequest) (*machinev1.GetResourcesResponse, error) {
-	r, err := machine.Collect()
+	r, err := s.collector.CollectResources(req.GetDiskPath())
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to collect resources: %v", err)
 	}
@@ -41,7 +42,7 @@ func main() {
 	}
 
 	s := grpc.NewServer()
-	machinev1.RegisterMachineServiceServer(s, &Server{})
+	machinev1.RegisterMachineServiceServer(s, &Server{collector: &machine.HostCollector{}})
 
 	log.Println("Server started on :50051")
 	if err := s.Serve(lis); err != nil {

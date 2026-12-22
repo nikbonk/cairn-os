@@ -8,7 +8,9 @@ service MachineService {
   rpc GetResources(GetResourcesRequest) returns (GetResourcesResponse) {}
 }
 
-message GetResourcesRequest {}
+message GetResourcesRequest {
+  string disk_path = 1;
+}
 
 message GetResourcesResponse {
   uint64 cpu_count = 1;

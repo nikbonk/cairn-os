@@ -1,6 +1,8 @@
 package machine
 
 import (
+	"cmp"
+
 	"github.com/shirou/gopsutil/v4/cpu"
 	"github.com/shirou/gopsutil/v4/disk"
 	"github.com/shirou/gopsutil/v4/mem"
@@ -15,7 +17,7 @@ type Resources struct {
 	StorageBytesFree     uint64
 }
 
-func Collect() (Resources, error) {
+func (h *HostCollector) CollectResources(diskPath string) (Resources, error) {
 	r := Resources{}
 
 	cores, err := cpu.Counts(true)
@@ -32,7 +34,7 @@ func Collect() (Resources, error) {
 	r.MemoryBytesFree = memStat.Free
 	r.MemoryBytesAvailable = memStat.Available
 
-	diskStat, err := disk.Usage("/")
+	diskStat, err := disk.Usage(cmp.Or(diskPath, "/sysroot"))
 	if err != nil {
 		return Resources{}, err
 	}

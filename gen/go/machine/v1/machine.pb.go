@@ -23,6 +23,7 @@ const (
 
 type GetResourcesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	DiskPath      string                 `protobuf:"bytes,1,opt,name=disk_path,json=diskPath,proto3" json:"disk_path,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -55,6 +56,13 @@ func (x *GetResourcesRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use GetResourcesRequest.ProtoReflect.Descriptor instead.
 func (*GetResourcesRequest) Descriptor() ([]byte, []int) {
 	return file_machine_v1_machine_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *GetResourcesRequest) GetDiskPath() string {
+	if x != nil {
+		return x.DiskPath
+	}
+	return ""
 }
 
 type GetResourcesResponse struct {
@@ -146,8 +154,9 @@ var File_machine_v1_machine_proto protoreflect.FileDescriptor
 const file_machine_v1_machine_proto_rawDesc = "" +
 	"\n" +
 	"\x18machine/v1/machine.proto\x12\n" +
-	"machine.v1\"\x15\n" +
-	"\x13GetResourcesRequest\"\x8b\x02\n" +
+	"machine.v1\"2\n" +
+	"\x13GetResourcesRequest\x12\x1b\n" +
+	"\tdisk_path\x18\x01 \x01(\tR\bdiskPath\"\x8b\x02\n" +
 	"\x14GetResourcesResponse\x12\x1b\n" +
 	"\tcpu_count\x18\x01 \x01(\x04R\bcpuCount\x12!\n" +
 	"\fmemory_bytes\x18\x02 \x01(\x04R\vmemoryBytes\x12#\n" +

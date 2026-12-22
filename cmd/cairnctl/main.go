@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"log"
 
@@ -13,14 +14,22 @@ import (
 )
 
 func main() {
+	diskPathPtr := flag.String("disk-path", "", "Path to disk to show stats for")
+
+	flag.Parse()
+
 	conn, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		log.Fatalf("did not connect: %v", err)
 	}
 	defer conn.Close()
 
+	r := machinev1.GetResourcesRequest{
+		DiskPath: *diskPathPtr,
+	}
+
 	client := machinev1.NewMachineServiceClient(conn)
-	resp, err := client.GetResources(context.Background(), &machinev1.GetResourcesRequest{})
+	resp, err := client.GetResources(context.Background(), &r)
 	if err != nil {
 		st, isStatus := status.FromError(err)
 		if !isStatus {
