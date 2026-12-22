@@ -16,4 +16,5 @@ message GetResourcesResponse {
   uint64 storage_bytes = 3;
   uint64 memory_bytes_free = 4;
   uint64 storage_bytes_free = 5;
+  uint64 memory_bytes_available = 6;
 }

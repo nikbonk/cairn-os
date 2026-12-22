@@ -8,6 +8,8 @@ import (
 	machinev1 "github.com/nikbonk/cairn-os/gen/go/machine/v1"
 	"github.com/nikbonk/cairn-os/internal/machine"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 type Server struct {
@@ -15,9 +17,20 @@ type Server struct {
 }
 
 func (s *Server) GetResources(ctx context.Context, req *machinev1.GetResourcesRequest) (*machinev1.GetResourcesResponse, error) {
-	r, _ := machine.Collect()
+	r, err := machine.Collect()
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to collect resources: %v", err)
+	}
 
-	return &machinev1.GetResourcesResponse{CpuCount: r.CpuCount, MemoryBytes: r.MemoryBytesTotal, StorageBytes: r.StorageBytesTotal, MemoryBytesFree: r.MemoryBytesFree, StorageBytesFree: r.StorageBytesFree}, nil
+	return &machinev1.GetResourcesResponse{
+			CpuCount:             r.CpuCount,
+			MemoryBytes:          r.MemoryBytesTotal,
+			StorageBytes:         r.StorageBytesTotal,
+			MemoryBytesFree:      r.MemoryBytesFree,
+			StorageBytesFree:     r.StorageBytesFree,
+			MemoryBytesAvailable: r.MemoryBytesAvailable,
+		},
+		nil
 
 }
 
@@ -32,6 +45,6 @@ func main() {
 
 	log.Println("Server started on :50051")
 	if err := s.Serve(lis); err != nil {
-		log.Fatalf("Failed to serve: %v", err)
+		log.Fatalf("failed to serve: %v", err)
 	}
 }

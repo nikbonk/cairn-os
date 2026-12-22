@@ -2,30 +2,40 @@ package machine
 
 import (
 	"github.com/shirou/gopsutil/v4/cpu"
-	"github.com/shirou/gopsutil/v4/mem"
-
 	"github.com/shirou/gopsutil/v4/disk"
+	"github.com/shirou/gopsutil/v4/mem"
 )
 
 type Resources struct {
-	CpuCount          uint64
-	MemoryBytesTotal  uint64
-	MemoryBytesFree   uint64
-	StorageBytesTotal uint64
-	StorageBytesFree  uint64
+	CpuCount             uint64
+	MemoryBytesTotal     uint64
+	MemoryBytesFree      uint64
+	MemoryBytesAvailable uint64
+	StorageBytesTotal    uint64
+	StorageBytesFree     uint64
 }
 
 func Collect() (Resources, error) {
 	r := Resources{}
 
-	cores, _ := cpu.Counts(true)
+	cores, err := cpu.Counts(true)
+	if err != nil {
+		return Resources{}, err
+	}
 	r.CpuCount = uint64(cores)
 
-	memStat, _ := mem.VirtualMemory()
+	memStat, err := mem.VirtualMemory()
+	if err != nil {
+		return Resources{}, err
+	}
 	r.MemoryBytesTotal = memStat.Total
-	r.MemoryBytesFree = memStat.Available
+	r.MemoryBytesFree = memStat.Free
+	r.MemoryBytesAvailable = memStat.Available
 
-	diskStat, _ := disk.Usage("/")
+	diskStat, err := disk.Usage("/")
+	if err != nil {
+		return Resources{}, err
+	}
 	r.StorageBytesTotal = diskStat.Total
 	r.StorageBytesFree = diskStat.Free
 

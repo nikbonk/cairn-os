@@ -58,14 +58,15 @@ func (*GetResourcesRequest) Descriptor() ([]byte, []int) {
 }
 
 type GetResourcesResponse struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	CpuCount         uint64                 `protobuf:"varint,1,opt,name=cpu_count,json=cpuCount,proto3" json:"cpu_count,omitempty"`
-	MemoryBytes      uint64                 `protobuf:"varint,2,opt,name=memory_bytes,json=memoryBytes,proto3" json:"memory_bytes,omitempty"`
-	StorageBytes     uint64                 `protobuf:"varint,3,opt,name=storage_bytes,json=storageBytes,proto3" json:"storage_bytes,omitempty"`
-	MemoryBytesFree  uint64                 `protobuf:"varint,4,opt,name=memory_bytes_free,json=memoryBytesFree,proto3" json:"memory_bytes_free,omitempty"`
-	StorageBytesFree uint64                 `protobuf:"varint,5,opt,name=storage_bytes_free,json=storageBytesFree,proto3" json:"storage_bytes_free,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	CpuCount             uint64                 `protobuf:"varint,1,opt,name=cpu_count,json=cpuCount,proto3" json:"cpu_count,omitempty"`
+	MemoryBytes          uint64                 `protobuf:"varint,2,opt,name=memory_bytes,json=memoryBytes,proto3" json:"memory_bytes,omitempty"`
+	StorageBytes         uint64                 `protobuf:"varint,3,opt,name=storage_bytes,json=storageBytes,proto3" json:"storage_bytes,omitempty"`
+	MemoryBytesFree      uint64                 `protobuf:"varint,4,opt,name=memory_bytes_free,json=memoryBytesFree,proto3" json:"memory_bytes_free,omitempty"`
+	StorageBytesFree     uint64                 `protobuf:"varint,5,opt,name=storage_bytes_free,json=storageBytesFree,proto3" json:"storage_bytes_free,omitempty"`
+	MemoryBytesAvailable uint64                 `protobuf:"varint,6,opt,name=memory_bytes_available,json=memoryBytesAvailable,proto3" json:"memory_bytes_available,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *GetResourcesResponse) Reset() {
@@ -133,19 +134,27 @@ func (x *GetResourcesResponse) GetStorageBytesFree() uint64 {
 	return 0
 }
 
+func (x *GetResourcesResponse) GetMemoryBytesAvailable() uint64 {
+	if x != nil {
+		return x.MemoryBytesAvailable
+	}
+	return 0
+}
+
 var File_machine_v1_machine_proto protoreflect.FileDescriptor
 
 const file_machine_v1_machine_proto_rawDesc = "" +
 	"\n" +
 	"\x18machine/v1/machine.proto\x12\n" +
 	"machine.v1\"\x15\n" +
-	"\x13GetResourcesRequest\"\xd5\x01\n" +
+	"\x13GetResourcesRequest\"\x8b\x02\n" +
 	"\x14GetResourcesResponse\x12\x1b\n" +
 	"\tcpu_count\x18\x01 \x01(\x04R\bcpuCount\x12!\n" +
 	"\fmemory_bytes\x18\x02 \x01(\x04R\vmemoryBytes\x12#\n" +
 	"\rstorage_bytes\x18\x03 \x01(\x04R\fstorageBytes\x12*\n" +
 	"\x11memory_bytes_free\x18\x04 \x01(\x04R\x0fmemoryBytesFree\x12,\n" +
-	"\x12storage_bytes_free\x18\x05 \x01(\x04R\x10storageBytesFree2e\n" +
+	"\x12storage_bytes_free\x18\x05 \x01(\x04R\x10storageBytesFree\x124\n" +
+	"\x16memory_bytes_available\x18\x06 \x01(\x04R\x14memoryBytesAvailable2e\n" +
 	"\x0eMachineService\x12S\n" +
 	"\fGetResources\x12\x1f.machine.v1.GetResourcesRequest\x1a .machine.v1.GetResourcesResponse\"\x00B9Z7github.com/nikbonk/cairn-os/gen/go/machine/v1;machinev1b\x06proto3"
 
